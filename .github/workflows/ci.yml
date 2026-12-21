@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Проверка кода и тестирование
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Установка Python
+        run: uv python install 3.12
+
+      - name: Установка зависимостей
+        run: uv sync --locked
+
+      - name: Проверка кода
+        run: uv run --locked ruff check .
+
+      - name: Проверка форматирования
+        run: uv run --locked ruff format --check .
+
+      - name: Запуск тестов
+        run: uv run --locked pytest --cov=exam_work --cov-report=term-missing --cov-report=xml
+
+      - name: Сохранение отчёта о покрытии
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
