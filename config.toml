@@ -1,5 +1,5 @@
 [paths]
-data_dir = "kaggle/input/titanic"
+data_dir = "data/raw"
 submission_path = "outputs/submission.csv"
 
 [split]
