@@ -659,41 +659,41 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "category-encoders" },
+    { name = "matplotlib" },
     { name = "pandas" },
     { name = "scikit-learn" },
+    { name = "seaborn" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
-    { name = "matplotlib" },
     { name = "nbconvert" },
     { name = "numpy" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
-    { name = "seaborn" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "category-encoders", specifier = ">=2.8" },
+    { name = "matplotlib", specifier = ">=3.8" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "scikit-learn", specifier = ">=1.6" },
+    { name = "seaborn", specifier = ">=0.13" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "ipykernel", specifier = ">=6" },
     { name = "jupyterlab", specifier = ">=4" },
-    { name = "matplotlib", specifier = ">=3.8" },
     { name = "nbconvert", specifier = ">=7" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "ruff", specifier = ">=0.17.8" },
-    { name = "seaborn", specifier = ">=0.13" },
 ]
 
 [[package]]

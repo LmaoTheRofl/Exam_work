@@ -9,21 +9,21 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "category-encoders>=2.8",
+    "matplotlib>=3.8",
     "pandas>=2.2",
     "scikit-learn>=1.6",
+    "seaborn>=0.13",
 ]
 
 [dependency-groups]
 dev = [
     "ipykernel>=6",
     "jupyterlab>=4",
-    "matplotlib>=3.8",
     "nbconvert>=7",
     "numpy>=2.5.5",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
-    "seaborn>=0.13",
 ]
 
 [build-system]

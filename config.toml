@@ -1,0 +1,18 @@
+[paths]
+data_dir = "kaggle/input/titanic"
+submission_path = "outputs/submission.csv"
+
+[split]
+test_size = 0.20
+random_state = 15
+
+[preprocessing]
+categorical_columns = ["Ticket", "Cabin", "Embarked"]
+categorical_strategy = "most_frequent"
+n_neighbors = 5
+
+[model]
+max_iter = 100
+
+[plot]
+cmap = "viridis"
