@@ -33,6 +33,9 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+markers = [
+    "real_data: тесты на реальном датасете Titanic",
+]
 
 [tool.coverage.run]
 source = ["exam_work"]
