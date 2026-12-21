@@ -38,7 +38,7 @@ jobs:
         run: uv run --locked ruff format --check .
 
       - name: Запуск тестов
-        run: uv run --locked pytest --cov=exam_work --cov-report=term-missing --cov-report=xml
+        run: uv run --locked pytest -m "not real_data" --cov=exam_work --cov-report=term-missing --cov-report=xml
 
       - name: Сохранение отчёта о покрытии
         uses: actions/upload-artifact@v4
