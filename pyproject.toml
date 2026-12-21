@@ -10,19 +10,47 @@ requires-python = ">=3.12"
 dependencies = [
     "category-encoders>=2.8",
     "dvc[s3]>=3.67.1",
+    "matplotlib>=3.8",
     "pandas>=2.2",
     "scikit-learn>=1.6",
+    "seaborn>=0.13",
 ]
 
 [dependency-groups]
 dev = [
     "ipykernel>=6",
     "jupyterlab>=4",
-    "matplotlib>=3.8",
     "nbconvert>=7",
-    "seaborn>=0.13",
+    "numpy>=2.5.5",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
 ]
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["exam_work"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

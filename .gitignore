@@ -5,3 +5,16 @@ __pycache__/
 /dist/
 /kaggle/input/titanic/*.csv
 /outputs/
+
+# Настройки IDE
+.idea/
+
+# Служебные файлы тестирования
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Кеш линтера
+.ruff_cache/
