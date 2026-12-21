@@ -6,16 +6,21 @@ import pandas as pd
 import pytest
 from sklearn.pipeline import Pipeline
 
-from exam_work.model import build_model, prepare_features
+from exam_work.config import Config
+from exam_work.data import prepare_features
+from exam_work.model import fit_model
 
 
 @pytest.fixture
-def trained_model(passengers: pd.DataFrame) -> Pipeline:
+def trained_model(
+    passengers: pd.DataFrame,
+    config: Config,
+) -> Pipeline:
     """Обучает модель на синтетических данных."""
-    X = prepare_features(passengers)
+    x = prepare_features(passengers)
     y = passengers["Survived"]
 
-    return build_model().fit(X, y)
+    return fit_model(x, y, config)
 
 
 def test_model_prediction(

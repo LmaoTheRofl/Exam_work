@@ -1,5 +1,9 @@
+from pathlib import Path
+
 import pandas as pd
 import pytest
+
+from exam_work.config import Config
 
 
 @pytest.fixture
@@ -38,4 +42,20 @@ def passengers() -> pd.DataFrame:
             "Cabin": ["C1", "C2", None, None, "C2", "C1", "C3", None],
             "Embarked": ["S", "C", "S", "S", "C", "Q", "C", None],
         }
+    )
+
+
+@pytest.fixture
+def config(tmp_path: Path) -> Config:
+    """Создаёт конфигурацию для изолированного тестирования."""
+    return Config(
+        data_dir=tmp_path / "data",
+        submission_path=tmp_path / "outputs" / "submission.csv",
+        test_size=0.25,
+        random_state=15,
+        categorical_columns=["Ticket", "Cabin", "Embarked"],
+        categorical_strategy="most_frequent",
+        n_neighbors=5,
+        max_iter=100,
+        cmap="viridis",
     )

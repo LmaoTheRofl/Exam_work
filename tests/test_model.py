@@ -4,7 +4,9 @@ from sklearn.exceptions import NotFittedError
 from sklearn.pipeline import Pipeline
 from sklearn.utils.validation import check_is_fitted
 
-from exam_work.model import build_model, prepare_features
+from exam_work.config import Config
+from exam_work.data import prepare_features
+from exam_work.model import build_model
 
 
 def test_remove_unused_columns(passengers: pd.DataFrame) -> None:
@@ -57,9 +59,9 @@ def test_prepare_test_data(passengers: pd.DataFrame) -> None:
     pd.testing.assert_frame_equal(train_features, test_features)
 
 
-def test_build_model() -> None:
+def test_build_model(config: Config) -> None:
     """Проверяет создание конвейера с необходимыми этапами."""
-    model = build_model()
+    model = build_model(config)
 
     assert isinstance(model, Pipeline)
     assert list(model.named_steps) == [
@@ -70,18 +72,18 @@ def test_build_model() -> None:
     ]
 
 
-def test_model_is_not_fitted() -> None:
+def test_model_is_not_fitted(config: Config) -> None:
     """Проверяет, что созданная модель ещё не обучена."""
-    model = build_model()
+    model = build_model(config)
 
     with pytest.raises(NotFittedError):
         check_is_fitted(model)
 
 
-def test_build_independent_models() -> None:
+def test_build_independent_models(config: Config) -> None:
     """Проверяет создание независимых экземпляров модели."""
-    first_model = build_model()
-    second_model = build_model()
+    first_model = build_model(config)
+    second_model = build_model(config)
 
     assert first_model is not second_model
 
