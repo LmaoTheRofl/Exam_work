@@ -3,10 +3,10 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version < '3.14' and sys_platform == 'emscripten'",
@@ -548,33 +548,33 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "category-encoders" },
+    { name = "matplotlib" },
     { name = "pandas" },
     { name = "scikit-learn" },
+    { name = "seaborn" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
-    { name = "matplotlib" },
     { name = "nbconvert" },
-    { name = "seaborn" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "category-encoders", specifier = ">=2.8" },
+    { name = "matplotlib", specifier = ">=3.8" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "scikit-learn", specifier = ">=1.6" },
+    { name = "seaborn", specifier = ">=0.13" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "ipykernel", specifier = ">=6" },
     { name = "jupyterlab", specifier = ">=4" },
-    { name = "matplotlib", specifier = ">=3.8" },
     { name = "nbconvert", specifier = ">=7" },
-    { name = "seaborn", specifier = ">=0.13" },
 ]
 
 [[package]]
