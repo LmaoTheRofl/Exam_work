@@ -1,0 +1,32 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: MPLBACKEND=Agg uv run --locked python -m exam_work
+    deps:
+    - path: config.toml
+      hash: md5
+      md5: 6d129f43b0d99a5f404d9b9557c270cd
+      size: 292
+    - path: data/raw
+      hash: md5
+      md5: 2e92afb04cc1088e96c965b66ea57b1b.dir
+      size: 93081
+      nfiles: 3
+    - path: pyproject.toml
+      hash: md5
+      md5: 83010256ab5724871d86b9dfc099e61f
+      size: 1286
+    - path: src/exam_work
+      hash: md5
+      md5: 62547bbae69795e2827599e99ed362bf.dir
+      size: 21647
+      nfiles: 13
+    - path: uv.lock
+      hash: md5
+      md5: 0ba2dc348a102c88c4a19c7304ce42a1
+      size: 954521
+    outs:
+    - path: outputs/submission.csv
+      hash: md5
+      md5: 7a6e7ddb22b879270b36ab811ea4ec02
+      size: 2839

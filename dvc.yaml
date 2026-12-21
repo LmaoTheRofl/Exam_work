@@ -1,0 +1,11 @@
+stages:
+  train:
+    cmd: MPLBACKEND=Agg uv run --locked python -m exam_work
+    deps:
+      - src/exam_work
+      - config.toml
+      - pyproject.toml
+      - uv.lock
+      - data/raw
+    outs:
+      - outputs/submission.csv
