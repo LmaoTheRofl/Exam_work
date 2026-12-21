@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!src/exam_work/
+!src/exam_work/*.py
