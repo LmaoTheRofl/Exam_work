@@ -27,9 +27,7 @@ def main() -> None:
 
     config = load_config(Path("config.toml"))
 
-    mlflow.set_tracking_uri(
-        os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
-    )
+    mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000"))
 
     mlflow.set_experiment(EXPERIMENT_NAME)
 
@@ -73,9 +71,7 @@ def main() -> None:
 
         mlflow.log_metric("selected_val_roc_auc", best_auc)
 
-        mlflow.log_metrics(
-            {f"test_{key}": value for key, value in metrics.items()}
-        )
+        mlflow.log_metrics({f"test_{key}": value for key, value in metrics.items()})
 
         signature = infer_signature(
             x_pool,
