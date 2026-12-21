@@ -11,7 +11,9 @@ from sklearn.preprocessing import StandardScaler
 
 def prepare_features(passengers: pd.DataFrame) -> pd.DataFrame:
     """Сформировать одинаковые признаки для train.csv и test.csv."""
-    features = passengers.drop(columns=["PassengerId", "Name", "Survived"], errors="ignore")
+    features = passengers.drop(
+        columns=["PassengerId", "Name", "Survived"], errors="ignore"
+    )
     features["Sex"] = features["Sex"].map({"male": 1, "female": 0})
     return features
 
