@@ -1,0 +1,27 @@
+[project]
+name = "exam-work"
+version = "0.1.0"
+description = "Titanic survival prediction using logistic regression"
+readme = "README.md"
+authors = [
+    { name = "LmaoTheRofl", email = "Zharkov.nik04@mail.ru" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "category-encoders>=2.8",
+    "pandas>=2.2",
+    "scikit-learn>=1.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6",
+    "jupyterlab>=4",
+    "matplotlib>=3.8",
+    "nbconvert>=7",
+    "seaborn>=0.13",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
